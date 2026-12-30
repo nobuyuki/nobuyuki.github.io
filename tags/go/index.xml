@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Go on My Blog</title><link>https://nobuyuki.github.io/tags/go/</link><description>Recent content in Go on My Blog</description><generator>Hugo -- gohugo.io</generator><language>ja</language><lastBuildDate>Sun, 29 Nov 2026 00:00:00 +0000</lastBuildDate><atom:link href="https://nobuyuki.github.io/tags/go/index.xml" rel="self" type="application/rss+xml"/><item><title>srcspan - Go用のエラーメッセージ表示モジュール</title><link>https://nobuyuki.github.io/posts/intro-to-srcspan/</link><pubDate>Sun, 29 Nov 2026 00:00:00 +0000</pubDate><guid>https://nobuyuki.github.io/posts/intro-to-srcspan/</guid><description>&lt;p&gt;Rustのcrate &lt;a href="https://github.com/brendanzab/codespan"&gt;codespan&lt;/a&gt; を Goに移植し、&lt;a href="https://github.com/nobuyuki/srcspan"&gt;srcspan&lt;/a&gt;として公開しています。&lt;/p&gt;
+&lt;p&gt;最近、仕事ではGoを使うことが多いのですが、ちょっと丁寧なエラーメッセージを出そうと思ってもよいライブラリが見当たらないので、昔ながらのUnix風のエラーメッセージになってしまいます。想定ユーザー次第で、それが悪いわけでもないのですが、できれば開発者向けであったとしても &lt;code&gt;rustc&lt;/code&gt; (Rustのコンパイラ)のように見た目でぱっと問題点がわかるような表示がしたい。&lt;/p&gt;
+&lt;p&gt;Rustには、&lt;code&gt;rustc&lt;/code&gt; のエラーメッセージ表示に似た表示ができるライブラリがいくつかあって、&lt;a href="https://github.com/brendanzab/codespan"&gt;codespan&lt;/a&gt; もその一つです。srcspanを使うと、次のような表示ができます。&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://nobuyuki.github.io/posts/intro-to-srcspan/srcspan-output.png" alt="srcspanによるエラー表示の例。型エラーの原因箇所が、ソースコードの該当行とともに色付きで示されている"&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a href="https://github.com/nobuyuki/srcspan"&gt;srcspan&lt;/a&gt;は、codespan 0.13.0 をほぼそのまま、ほぼ一行ずつGoに移植したものです。&lt;/p&gt;
+&lt;p&gt;細かいことを言えば、RustコードをidiomaticなGoコードに直すにはどうするのがよいのか、というような点を細かく考えたほうが良いのかもしれません。しかし、ここでは何も考えずに、&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;見た目のAPIが(RustとGoで)合致していて、その&lt;a href="https://github.com/nobuyuki/srcspan/blob/main/docs/porting-from-rust.md"&gt;対応関係&lt;/a&gt;が簡単にわかる&lt;/li&gt;
+&lt;li&gt;可能な限り動作を一致させる&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;というのをポリシーにして、半ば機械的に移植しました。&lt;/p&gt;
+&lt;p&gt;そのため、Goのコード/APIとしてのわかりやすさという点では利用者の評価も分かれるかもしれませんが、動作の一致に関しては、&lt;a href="https://github.com/nobuyuki/srcspan/tree/main/term/testdata"&gt;オリジナルのテストデータと一致&lt;/a&gt;
+させることができており、ほぼ同じ動作をさせることができた、と言っていいと思っています。&lt;/p&gt;</description></item></channel></rss>

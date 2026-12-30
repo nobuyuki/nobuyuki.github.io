@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Blog on My Blog</title><link>https://nobuyuki.github.io/en/posts/</link><description>Recent content in Blog on My Blog</description><generator>Hugo -- gohugo.io</generator><language>en</language><lastBuildDate>Sun, 29 Nov 2026 00:00:00 +0000</lastBuildDate><atom:link href="https://nobuyuki.github.io/en/posts/index.xml" rel="self" type="application/rss+xml"/><item><title>srcspan - An Error Message Display Module for Go</title><link>https://nobuyuki.github.io/en/posts/intro-to-srcspan/</link><pubDate>Sun, 29 Nov 2026 00:00:00 +0000</pubDate><guid>https://nobuyuki.github.io/en/posts/intro-to-srcspan/</guid><description>&lt;p&gt;I have ported the Rust crate &lt;a href="https://github.com/brendanzab/codespan"&gt;codespan&lt;/a&gt;
+to Go and released it as &lt;a href="https://github.com/nobuyuki/srcspan"&gt;srcspan&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;Lately, I’ve been using Go a lot at work, but even when I try to
+generate slightly more detailed error messages, I can’t find a good
+library for it, so I end up with the old-school Unix-style error
+messages. Depending on the target audience, that isn’t necessarily a
+bad thing, but ideally—even if it’s intended for developers—I’d
+like to display error messages in a way that makes the issue
+immediately apparent, just like &lt;code&gt;rustc&lt;/code&gt; (the Rust compiler).&lt;/p&gt;
+&lt;p&gt;There are several libraries in Rust that can produce error messages
+similar to those of &lt;code&gt;rustc&lt;/code&gt;, and &lt;a href="https://github.com/brendanzab/codespan"&gt;codespan&lt;/a&gt;
+is one of them. Using srcspan, you can display output like the following.&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://nobuyuki.github.io/posts/intro-to-srcspan/srcspan-output.png" alt="Example of an error display using srcspan. The source of the type error is highlighted in color along with the corresponding line in the source code"&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a href="https://github.com/nobuyuki/srcspan"&gt;srcspan&lt;/a&gt; is a port of codespan
+0.13.0 to Go, almost line by line.&lt;/p&gt;
+&lt;p&gt;Strictly speaking, it might be better to think carefully about
+details, such as how to rewrite Rust code into idiomatic Go code.
+However, for the purposes of this project, I didn’t overthink it and&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;Ensured that the API interfaces (between Rust and Go) matched, and
+that the &lt;a href="https://github.com/nobuyuki/srcspan/blob/main/docs/porting-from-rust.md"&gt;correspondence&lt;/a&gt;
+was easy to understand&lt;/li&gt;
+&lt;li&gt;Made the behavior match as closely as possible&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;I adopted these as my guiding principles and ported the code in a
+largely mechanical manner.&lt;/p&gt;
+&lt;p&gt;As a result, while user opinions may be divided regarding the clarity
+of the Go code and API, in terms of behavioral consistency, we were
+able to &lt;a href="https://github.com/nobuyuki/srcspan/tree/main/term/testdata"&gt;match the original test
+data&lt;/a&gt; and I
+believe it’s fair to say we achieved nearly identical behavior.&lt;/p&gt;</description></item></channel></rss>
